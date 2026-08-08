@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --gokul-mustard: #E8A93A;
+  --gokul-terracotta: #C65D2E;
+  --gokul-skyblue: #3E7CB1;
+  --gokul-cream: #FDF6E9;
+  --gokul-ink: #2B2118;
+
+  --background: #FDF6E9;
+  --foreground: #2B2118;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-gokul-mustard: var(--gokul-mustard);
+  --color-gokul-terracotta: var(--gokul-terracotta);
+  --color-gokul-skyblue: var(--gokul-skyblue);
+  --color-gokul-cream: var(--gokul-cream);
+  --color-gokul-ink: var(--gokul-ink);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+/* Characters breathe so they don't read as cardboard. Deliberately tiny —
+   anything larger looks like a bug rather than a living thing. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.6%) scale(1.006);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
